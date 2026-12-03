@@ -1,0 +1,54 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "America/Chicago",
+  "schedule": ["* 0-5 * * *"],
+  "customManagers": [
+    {
+      "description": "Paseo version whose web app the image serves, and the README's example tag",
+      "customType": "regex",
+      "managerFilePatterns": ["/^Dockerfile$/", "/^README\\.md$/"],
+      "matchStrings": [
+        "ARG PASEO_VERSION=(?<currentValue>\\S+)",
+        "ghcr\\.io/pfrybar/paseo-web-ui:(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "@getpaseo/server",
+      "datasourceTemplate": "npm"
+    },
+    {
+      "description": "Caddy image the CI uses to check the Caddyfile; kept in step with the Dockerfile",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["caddy:(?<currentValue>[0-9.]+)-alpine"],
+      "depNameTemplate": "caddy",
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The web app must match the Paseo daemons, so every bump waits for review.",
+      "matchPackageNames": ["@getpaseo/server"],
+      "sourceUrl": "https://github.com/getpaseo/paseo",
+      "groupName": "Paseo",
+      "automerge": false
+    },
+    {
+      "description": "Caddy in the Dockerfile and CI move together.",
+      "matchPackageNames": ["caddy"],
+      "groupName": "Caddy",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "Node (build stage) and Ubuntu runner majors wait for approval on the dashboard.",
+      "matchPackageNames": ["node", "ubuntu"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

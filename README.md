@@ -8,7 +8,9 @@ docker run --rm -p 8080:8080 ghcr.io/pfrybar/paseo-web-ui:0.15.3
 ```
 
 The app comes from Paseo's own npm package, so each tag is the app of that
-Paseo release. Use the tag matching the version your daemons run.
+Paseo release. Use the tag matching the version your daemons run. New Paseo
+releases arrive as Renovate pull requests, and merging one publishes that
+version's tag.
 
 ## Serving it
 
@@ -34,7 +36,7 @@ The app connects to daemons through their relay, as app.paseo.sh does.
 
 | Tag | What |
 |---|---|
-| `0.15.3` | the newest build of that Paseo version |
+| `<paseo version>` | the newest build of that Paseo version |
 | `latest` | the newest build of `main` |
 | `sha-<commit>` | the build of one commit |
 
