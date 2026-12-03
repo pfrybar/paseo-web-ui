@@ -16,10 +16,13 @@
       "datasourceTemplate": "npm"
     },
     {
-      "description": "Caddy image the CI uses to check the Caddyfile; kept in step with the Dockerfile",
+      "description": "Caddy: the Dockerfile's CADDY_VERSION and the image the CI checks the Caddyfile with",
       "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
-      "matchStrings": ["caddy:(?<currentValue>[0-9.]+)-alpine"],
+      "managerFilePatterns": ["/^Dockerfile$/", "/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "ARG CADDY_VERSION=(?<currentValue>\\S+)",
+        "caddy:(?<currentValue>[0-9.]+)-alpine"
+      ],
       "depNameTemplate": "caddy",
       "datasourceTemplate": "docker"
     }
@@ -31,6 +34,12 @@
       "sourceUrl": "https://github.com/getpaseo/paseo",
       "groupName": "Paseo",
       "automerge": false
+    },
+    {
+      "description": "The Dockerfile's FROM line takes Caddy's version from CADDY_VERSION, which the regex manager updates; the Dockerfile manager can't edit it.",
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["caddy"],
+      "enabled": false
     },
     {
       "description": "Caddy in the Dockerfile and CI move together.",
