@@ -4,7 +4,7 @@
 # this image takes it from there at PASEO_VERSION. Match that to the Paseo
 # version your daemons run.
 
-ARG PASEO_VERSION=0.15.3
+ARG PASEO_VERSION=0.19.0
 ARG CADDY_VERSION=2.11.7
 
 # Runs on the build machine's own architecture: it only downloads and unpacks
