@@ -4,7 +4,7 @@
 container image you can host yourself:
 
 ```sh
-docker run --rm -p 8080:8080 ghcr.io/pfrybar/paseo-web-ui:0.15.3
+docker run --rm -p 8080:8080 ghcr.io/pfrybar/paseo-web-ui:0.19.0
 ```
 
 The app comes from Paseo's own npm package, so each tag is the app of that
