@@ -29,11 +29,12 @@
   ],
   "packageRules": [
     {
-      "description": "The web app must match the Paseo daemons, so every bump waits for review.",
+      "description": "The web app follows Paseo releases automatically.",
       "matchPackageNames": ["@getpaseo/server"],
       "sourceUrl": "https://github.com/getpaseo/paseo",
       "groupName": "Paseo",
-      "automerge": false
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
     },
     {
       "description": "The Dockerfile's FROM line takes Caddy's version from CADDY_VERSION, which the regex manager updates; the Dockerfile manager can't edit it.",
