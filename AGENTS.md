@@ -21,8 +21,8 @@ using the image.
 docker build -t paseo-web-ui:test .
 tests/image.sh
 docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:stable tests/image.sh
-caddy=$(sed -n 's/^ARG CADDY_VERSION=//p' Dockerfile)
-docker run --rm -v "$PWD/Caddyfile:/Caddyfile:ro" "caddy:$caddy-alpine" caddy fmt --diff /Caddyfile
+caddy=$(sed -n 's/^FROM \(caddy:[^@]*\)@.*/\1/p' Dockerfile)
+docker run --rm -v "$PWD/Caddyfile:/Caddyfile:ro" "$caddy" caddy fmt --diff /Caddyfile
 ```
 
 Add a check to `tests/image.sh` for new behavior.
@@ -31,10 +31,13 @@ Add a check to `tests/image.sh` for new behavior.
 
 - `PASEO_VERSION` must match the Paseo version the daemons run. Renovate opens
   a pull request for each Paseo release, which also updates the README's
-  example tag, and leaves it for the maintainer to merge.
-- The Caddy version appears in the Dockerfile and in CI's format check.
-  Renovate updates both in one pull request; if you change one by hand,
-  change the other too.
+  example tag, and merges minor and patch releases once CI passes.
+- The Caddy version appears in the Dockerfile's `FROM` line, pinned by
+  digest, and in CI's format check. Renovate updates both in one pull
+  request; if you change one by hand, change the other too, and update the
+  digest with the tag. A digest-only update is Docker's rebuild of the same
+  Caddy release with Alpine's security fixes; it merges by itself and
+  republishes the image.
 - The final stage has no `RUN`, so builds for other architectures need no
   emulation. Do that work in the `app` stage.
 - The image runs as a non-root user and serves plain HTTP on 8080; TLS is the

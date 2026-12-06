@@ -5,7 +5,6 @@
 # version your daemons run.
 
 ARG PASEO_VERSION=0.19.3
-ARG CADDY_VERSION=2.11.9
 
 # Runs on the build machine's own architecture: it only downloads and unpacks
 # files, which are the same for every platform.
@@ -26,7 +25,10 @@ ADD https://raw.githubusercontent.com/getpaseo/paseo/v${PASEO_VERSION}/LICENSE /
 RUN chmod -R a+rX /licenses \
  && mkdir -p /caddy/data /caddy/config
 
-FROM caddy:${CADDY_VERSION}-alpine
+# Pinned by digest. Docker rebuilds each Caddy tag when Alpine gets security
+# fixes; Renovate then updates the digest, and merging it republishes this
+# image with those fixes.
+FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 ARG PASEO_VERSION
 LABEL org.opencontainers.image.title="paseo-web-ui" \
       org.opencontainers.image.description="Paseo's web app as a static site" \

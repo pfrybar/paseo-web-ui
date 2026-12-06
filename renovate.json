@@ -16,13 +16,10 @@
       "datasourceTemplate": "npm"
     },
     {
-      "description": "Caddy: the Dockerfile's CADDY_VERSION and the image the CI checks the Caddyfile with",
+      "description": "Caddy in the command CI checks the Caddyfile's formatting with. The Dockerfile's own FROM line is the Dockerfile manager's.",
       "customType": "regex",
-      "managerFilePatterns": ["/^Dockerfile$/", "/^\\.github/workflows/[^/]+\\.ya?ml$/"],
-      "matchStrings": [
-        "ARG CADDY_VERSION=(?<currentValue>\\S+)",
-        "caddy:(?<currentValue>[0-9.]+)-alpine"
-      ],
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["caddy:(?<currentValue>[0-9.]+-alpine)"],
       "depNameTemplate": "caddy",
       "datasourceTemplate": "docker"
     }
@@ -37,16 +34,10 @@
       "automerge": true
     },
     {
-      "description": "The Dockerfile's FROM line takes Caddy's version from CADDY_VERSION, which the regex manager updates; the Dockerfile manager can't edit it.",
-      "matchManagers": ["dockerfile"],
-      "matchPackageNames": ["caddy"],
-      "enabled": false
-    },
-    {
-      "description": "Caddy in the Dockerfile and CI move together.",
+      "description": "Caddy in the Dockerfile and CI move together. Digest updates are rebuilds of the same release with Alpine's security fixes.",
       "matchPackageNames": ["caddy"],
       "groupName": "Caddy",
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true
     },
     {
