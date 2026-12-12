@@ -4,7 +4,7 @@
 # this image takes it from there at PASEO_VERSION. Match that to the Paseo
 # version your daemons run.
 
-ARG PASEO_VERSION=0.21.0
+ARG PASEO_VERSION=0.21.1
 
 # Runs on the build machine's own architecture: it only downloads and unpacks
 # files, which are the same for every platform.
